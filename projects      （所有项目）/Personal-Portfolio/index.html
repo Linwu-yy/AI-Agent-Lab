@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林昱臻 | Personal Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="logo">林昱臻</div>
+        <ul>
+            <li><a href="#home" class="active">首页</a></li>
+            <li><a href="#about">关于我</a></li>
+            <li><a href="#projects">项目经历</a></li>
+            <li><a href="#contact">联系方式</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero 主视觉 -->
+    <section class="hero" id="home">
+        <span class="badge">✨ AI × Fashion × E-commerce</span>
+        <h1>
+            <span class="highlight">AI Fashion</span> + E-commerce
+        </h1>
+        <p class="subtitle">
+            服装设计专业背景，专注于 AI 设计、商品视觉、电商运营与自动化工具实践。<br>
+            希望通过 AI 技术推动服装设计、商品开发及品牌运营数字化升级。
+        </p>
+        <div class="buttons">
+            <a href="#projects" class="btn btn-primary">🚀 查看作品</a>
+            <!-- ✅ 链接到简历页面 -->
+            <a href="resume.html" class="btn btn-outline">📄 在线简历</a>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section class="about" id="about">
+        <span class="section-label">About Me</span>
+        <h2>我的技能领域</h2>
+        <div class="about-container">
+            <div class="card">
+                <span class="card-icon">👗</span>
+                <h3>服装设计</h3>
+                <p>服装设计与工艺专业背景，熟悉商品开发与设计流程。</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🤖</span>
+                <h3>AI 工具实践</h3>
+                <p>熟练使用 ChatGPT、Gemini、Stable Diffusion 等工具。</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🛍️</span>
+                <h3>电商运营</h3>
+                <p>参与商品运营、商品视觉设计与店铺管理。</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🐍</span>
+                <h3>Python 自动化</h3>
+                <p>学习 Python 自动化，探索 AI Agent 与工作流开发。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目经历（占位） -->
+    <section class="projects-preview" id="projects">
+        <span class="section-label">Projects</span>
+        <h2>项目经历</h2>
+        <p>点击下方卡片查看详情（即将上线）</p>
+        <div class="placeholder-grid">
+            <a href="#" class="placeholder-card">
+                <span class="ph-icon">🖼️</span>
+                <p>AI 服装设计作品</p>
+            </a>
+            <a href="#" class="placeholder-card">
+                <span class="ph-icon">🎨</span>
+                <p>商品视觉案例</p>
+            </a>
+            <a href="#" class="placeholder-card">
+                <span class="ph-icon">⚡</span>
+                <p>自动化工作流项目</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section class="contact-footer" id="contact">
+        <span class="section-label">Contact</span>
+        <h2>联系方式</h2>
+        <p>欢迎交流合作，期待与您建立联系。</p>
+        <div class="contact-info">
+            <!-- ✅ 更新邮箱 -->
+            <a href="mailto:2201026800@qq.com" class="contact-item">✉️ 2201026800@qq.com</a>
+            <!-- ✅ 新增电话 -->
+            <a href="tel:13226747493" class="contact-item">📞 132 2674 7493</a>
+            <a href="#" class="contact-item">📱 微信联系</a>
+        </div>
+        <p class="copyright">© 2026 林昱臻 · 保留所有权利</p>
+    </section>
+
+    <!-- 导航高亮脚本 -->
+    <script>
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav ul li a');
+
+        function updateActiveLink() {
+            let currentId = '';
+            const scrollPos = window.scrollY + 120;
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                if (scrollPos >= top && scrollPos < top + height) {
+                    currentId = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', updateActiveLink, { passive: true });
+        updateActiveLink();
+    </script>
+
+</body>
+</html>

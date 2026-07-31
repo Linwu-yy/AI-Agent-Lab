@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线简历 | 林昱臻</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 简历页专用样式 */
+        .resume-page {
+            max-width: 820px;
+            margin: 100px auto 80px;
+            padding: 0 24px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 32px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition-fast);
+        }
+
+        .back-link:hover {
+            opacity: 0.7;
+        }
+
+        /* 头部：照片 + 基本信息 */
+        .resume-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 44px;
+            flex-wrap: wrap;
+        }
+
+        .avatar-wrapper {
+            flex-shrink: 0;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--accent-light);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        .avatar-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .header-info {
+            flex: 1;
+        }
+
+        .header-info h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            line-height: 1.2;
+        }
+
+        .header-info .job-target {
+            font-size: 1.05rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .header-info .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 0.93rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-row span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .resume-section {
+            margin-bottom: 38px;
+        }
+
+        .resume-section h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--accent-light);
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .skill-tag {
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .skill-category {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 12px 0 6px;
+            font-size: 0.95rem;
+        }
+
+        .timeline-item {
+            margin-bottom: 24px;
+        }
+
+        .timeline-item .date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .timeline-item .role {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        .timeline-item ul {
+            list-style: disc;
+            padding-left: 20px;
+            color: var(--text-secondary);
+            font-size: 0.93rem;
+            line-height: 1.7;
+        }
+
+        .timeline-item ul li {
+            margin-bottom: 4px;
+        }
+
+        .timeline-item p {
+            font-size: 0.93rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .resume-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            .avatar-wrapper {
+                width: 100px;
+                height: 100px;
+            }
+            .header-info h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="logo">林昱臻</div>
+        <ul>
+            <li><a href="index.html">← 返回首页</a></li>
+        </ul>
+    </nav>
+
+    <main class="resume-page">
+
+        <!-- 简历头部（含照片） -->
+        <div class="resume-header">
+            <!-- 照片：请将你的照片命名为 avatar.jpg 并放在同一文件夹下 -->
+            <div class="avatar-wrapper">
+                <img src="avatar.jpg" alt="林昱臻的照片">
+            </div>
+            <div class="header-info">
+                <h1>林昱臻</h1>
+                <div class="job-target">
+                    求职方向：AI 服装设计助理｜AI 视觉设计｜服装陈列设计｜电商运营｜跨境电商运营
+                </div>
+                <div class="contact-row">
+                    <span>📞 132 2674 7493</span>
+                    <span>✉️ 2201026800@qq.com</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 个人简介 -->
+        <div class="resume-section">
+            <h2>个人简介</h2>
+            <p>
+                服装设计专业背景，拥有服装设计、供应链、电商运营等实践经验，熟悉产品从设计开发、供应链落地到电商运营的完整流程。
+                积极探索AI在服装行业的应用，熟练使用ChatGPT、Gemini、Stable Diffusion、Photoshop、Adobe Illustrator 完成商品视觉及设计方案，并结合Python自动化处理Excel及商品资料，提高工作效率。具备较强的数据分析、商业思维及成本意识，希望利用AI技术推动服装设计、商品开发及品牌运营数字化升级。
+            </p>
+        </div>
+
+        <!-- 实习经历 -->
+        <div class="resume-section">
+            <h2>实习经历</h2>
+
+            <div class="timeline-item">
+                <div class="date">2025.12 — 2026.04</div>
+                <h3>嘉兴居裳服饰有限公司</h3>
+                <div class="role">服装设计助理</div>
+                <ul>
+                    <li>运用 ChatGPT、Stable Diffusion 辅助完成设计灵感搜集及款式方案制作，累计参与 1000+ 设计素材整理，提高方案输出效率。</li>
+                    <li>协助完成服装开发流程，参与面辅料选择、采购沟通、验皮、裁剪、跟单及出货。</li>
+                    <li>建立物料台账，协助控制采购成本，保障项目按计划推进。</li>
+                    <li>配合设计师完成产品资料整理及设计文件管理。</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="date">2024.06 — 2024.09</div>
+                <h3>中山市铝艺照明有限公司</h3>
+                <div class="role">电商运营助理</div>
+                <ul>
+                    <li>负责商品上下架、信息维护及详情页更新。</li>
+                    <li>跟进客户咨询、订单及售后流程。</li>
+                    <li>整理销量、访客等运营数据，协助店铺日常运营。</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="date">2023.06 — 2023.09</div>
+                <h3>深圳市中州纺织有限公司</h3>
+                <div class="role">供应链助理</div>
+                <ul>
+                    <li>整理面料色卡及物料资料，建立基础物料台账。</li>
+                    <li>跟进客户订单生产进度，协助品质检查及交期沟通。</li>
+                    <li>整理经营数据，协助完成季度经营分析。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 项目经历 -->
+        <div class="resume-section">
+            <h2>项目经历</h2>
+            <div class="timeline-item">
+                <div class="date">2024.09 — 2025.03</div>
+                <h3>电商运营学习实践（课程项目）</h3>
+                <p>为系统学习电商运营，与同学共同完成淘宝店铺搭建及运营实践。</p>
+                <p><strong>负责内容：</strong></p>
+                <ul>
+                    <li>店铺基础搭建及商品发布</li>
+                    <li>商品标题及详情页优化</li>
+                    <li>AI 辅助商品图片制作</li>
+                    <li>商品资料整理及 Excel 管理</li>
+                    <li>熟悉订单、物流及售后处理流程</li>
+                </ul>
+                <p><strong>项目收获：</strong>系统了解了淘宝店铺运营流程，对商品运营、用户体验及 AI 辅助电商设计形成了完整认识。</p>
+            </div>
+        </div>
+
+        <!-- 教育背景 -->
+        <div class="resume-section">
+            <h2>教育背景</h2>
+            <div class="timeline-item">
+                <div class="date">2023.09 — 2026.06</div>
+                <h3>广东职业技术学院</h3>
+                <div class="role">服装设计与工艺 | GPA：3.3 / 4.0</div>
+                <p><strong>核心课程：</strong>服装 CAD｜服装展示设计｜服装视觉传达｜电子商务｜市场调研｜消费心理学｜影像与视频制作｜时尚买手｜跟单英语</p>
+            </div>
+        </div>
+
+        <!-- 专业技能 & 证书 -->
+        <div class="resume-section">
+            <h2>专业技能 & 证书</h2>
+
+            <div class="skill-category">🤖 AI 工具</div>
+            <div class="skill-tags">
+                <span class="skill-tag">Stable Diffusion</span>
+                <span class="skill-tag">ChatGPT</span>
+                <span class="skill-tag">Deep Seek</span>
+                <span class="skill-tag">Gemini</span>
+                <span class="skill-tag">Midjourney</span>
+            </div>
+
+            <div class="skill-category">🎨 设计工具</div>
+            <div class="skill-tags">
+                <span class="skill-tag">Photoshop</span>
+                <span class="skill-tag">Illustrator</span>
+                <span class="skill-tag">服装 CAD</span>
+            </div>
+
+            <div class="skill-category">📊 办公 & 编程</div>
+            <div class="skill-tags">
+                <span class="skill-tag">Excel</span>
+                <span class="skill-tag">PowerPoint</span>
+                <span class="skill-tag">Python 自动化</span>
+            </div>
+
+            <div class="skill-category">📜 证书 & 语言</div>
+            <div class="skill-tags">
+                <span class="skill-tag">英语 B 级</span>
+                <span class="skill-tag">服装陈列（中级）</span>
+                <span class="skill-tag">计算机一级</span>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 底部版权 -->
+    <div style="text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.85rem;">
+        © 2026 林昱臻 · 保留所有权利
+    </div>
+
+</body>
+</html>
