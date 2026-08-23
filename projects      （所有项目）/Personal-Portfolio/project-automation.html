@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自动化工作流项目 | 林昱臻</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .project-page {
+            max-width: 900px;
+            margin: 100px auto 80px;
+            padding: 0 24px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 28px;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition-fast);
+        }
+        .back-link:hover { opacity: 0.7; }
+        .project-header h1 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+        .project-meta {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+        .project-content h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 36px 0 14px;
+            border-bottom: 2px solid var(--accent-light);
+            padding-bottom: 6px;
+        }
+        .project-content p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        .code-block {
+            background: #f7f6f9;
+            border-radius: 12px;
+            padding: 18px 22px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            overflow-x: auto;
+            margin: 16px 0;
+            border: 1px solid var(--border-subtle);
+        }
+        .tool-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 12px 0 24px;
+        }
+        .tool-tag {
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+        .gallery-item {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin: 0;
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--card-shadow);
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+        .gallery-item:hover {
+            box-shadow: var(--card-shadow-hover);
+            transform: translateY(-4px);
+        }
+        /* 固定高度 + contain：完整显示图片，不再裁切 */
+        .gallery-item img {
+            width: 100%;
+            height: 260px;
+            object-fit: contain;
+            background: var(--bg-soft);
+            display: block;
+            cursor: zoom-in;
+            transition: var(--transition-smooth);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.03);
+        }
+        /* hover 提示：点击查看原图 */
+        .gallery-item::after {
+            content: "🔍 点击查看原图";
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-6px);
+            background: rgba(28, 28, 40, 0.75);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: var(--transition-smooth);
+            pointer-events: none;
+            white-space: nowrap;
+            z-index: 2;
+        }
+        .gallery-item:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .gallery-item figcaption {
+            padding: 12px 14px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            text-align: center;
+            font-weight: 500;
+        }
+        /* 单张图片：居中放大展示 */
+        .gallery-single {
+            display: flex;
+            justify-content: center;
+        }
+        .gallery-single .gallery-item {
+            width: 100%;
+            max-width: 760px;
+        }
+        .gallery-single .gallery-item img {
+            height: auto;
+            max-height: 72vh;
+            object-fit: contain;
+        }
+        .gallery-single .gallery-item:hover img {
+            transform: scale(1.01);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">林昱臻</div>
+        <ul>
+            <li><a href="index.html">← 返回首页</a></li>
+        </ul>
+    </nav>
+
+    <main class="project-page">
+        <a href="index.html#about" class="back-link">← 返回技能领域</a>
+
+        <div class="project-header">
+            <h1>自动化工作流项目</h1>
+            <div class="project-meta">Python 自动化 / Excel 批量处理</div>
+        </div>
+
+        <div class="project-content">
+            <h2>项目简介</h2>
+            <p>
+                针对服装开发中的重复性表格工作，自学 Python 并开发了 Excel 自动化脚本。
+                使用 openpyxl 一键生成「服装样衣信息表」模板：自动写入表头、设置样式、
+                预留公式自动计算面料/辅料金额、冻结首行并开启筛选，把手工建表的时间从十几分钟缩短到一秒。
+            </p>
+
+            <h2>使用技术</h2>
+            <div class="tool-tags">
+                <span class="tool-tag">Python</span>
+                <span class="tool-tag">Openpyxl</span>
+                <span class="tool-tag">Excel</span>
+            </div>
+
+            <h2>示例代码片段</h2>
+            <div class="code-block">
+                <pre>from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.utils import get_column_letter
+
+HEADERS = [
+    "款号", "样衣名称", "设计师", "样衣尺码",
+    "面料名称", "面料用量(米)", "面料单价(元/米)", "面料金额(元)",
+    "辅料名称", "辅料用量", "辅料单价(元)", "辅料金额(元)",
+    "供应商", "备注"
+]
+
+def create_template(filename="服装样衣信息表_模板.xlsx"):
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "样衣信息"
+
+    for col, header in enumerate(HEADERS, start=1):
+        cell = ws.cell(1, col, header)
+        cell.font = Font(bold=True, color="FFFFFF")
+        cell.fill = PatternFill("solid", fgColor="6C63FF")
+        cell.alignment = Alignment(horizontal="center")
+
+    # 预留 100 行，金额列自动计算公式
+    for row in range(2, 102):
+        ws.cell(row, 8, f'=IF(OR(F{row}="",G{row}=""),"",F{row}*G{row})')
+        ws.cell(row, 12, f'=IF(OR(J{row}="",K{row}=""),"",J{row}*K{row})')
+
+    widths = [14, 22, 12, 12, 18, 14, 16, 15,
+              18, 12, 14, 15, 22, 18]
+    for i, width in enumerate(widths, start=1):
+        ws.column_dimensions[get_column_letter(i)].width = width
+
+    ws.freeze_panes = "A2"
+    ws.auto_filter.ref = "A1:N101"
+    ws.row_dimensions[1].height = 28
+
+    wb.save(filename)
+    print(f"模板已生成：{filename}")
+
+if __name__ == "__main__":
+    create_template()</pre>
+            </div>
+
+            <h2>工作流效果展示</h2>
+            <div class="gallery gallery-single">
+                <figure class="gallery-item">
+                    <img src="../../assets (图片、截图)/自动化工作流.jpg"
+                         data-full="../../assets (图片、截图)/原图/自动化工作流.jpg"
+                         alt="自动化工作流示意图">
+                    <figcaption>自动化工作流</figcaption>
+                </figure>
+            </div>
+
+            <h2>项目成果</h2>
+            <p>✅ 一键生成带自动计算公式的服装样衣信息表 Excel 模板</p>
+            <p>✅ 面料/辅料金额自动计算，减少手工核算错误</p>
+            <p>✅ 表头样式、冻结首行、筛选器开箱即用，直接交付使用</p>
+        </div>
+    </main>
+
+    <div style="text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.85rem;">
+        © 2026 林昱臻 · 保留所有权利
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

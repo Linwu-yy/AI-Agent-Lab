@@ -1,6 +1,6 @@
 /* ==============================================
    林昱臻 个人网站 - 白色简约风格
-   适用于：首页 / 关于 / 项目 / 联系
+   适用于：首页 / 关于 / 个人标签 / 联系
    ============================================== */
 
 /* ---------- 基础设置 ---------- */
@@ -46,6 +46,11 @@ body {
     color: var(--text-primary);
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
+}
+
+/* 确保锚点滚动定位正确 */
+section {
+    scroll-margin-top: 90px;
 }
 
 /* ---------- 导航栏 ---------- */
@@ -198,6 +203,7 @@ nav ul li a.active {
     justify-content: center;
 }
 
+/* ---------- 按钮 ---------- */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -240,7 +246,7 @@ nav ul li a.active {
     transform: translateY(-2px);
 }
 
-/* ---------- About 关于我 ---------- */
+/* ---------- About 关于我 / 技能领域 ---------- */
 .about {
     padding: 80px 30px 90px;
     background: var(--bg-soft);
@@ -275,10 +281,24 @@ nav ul li a.active {
     margin: 0 auto;
 }
 
+/* 技能卡片外层链接包装 */
+.card-wrapper {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    border-radius: var(--radius-md);
+    transition: var(--transition-smooth);
+}
+
+.card-wrapper:hover {
+    transform: translateY(-5px);
+}
+
+/* 技能卡片 */
 .card {
     background: var(--card-bg);
     border-radius: var(--radius-md);
-    padding: 32px 26px 28px;
+    padding: 32px 26px 50px;  /* 底部多留空间给 "查看作品 →" */
     box-shadow: var(--card-shadow);
     border: 1px solid transparent;
     transition: var(--transition-smooth);
@@ -287,6 +307,12 @@ nav ul li a.active {
     gap: 14px;
     position: relative;
     overflow: hidden;
+    height: 100%;
+}
+
+.card-wrapper:hover .card {
+    box-shadow: var(--card-shadow-hover);
+    border-color: #eae8f4;
 }
 
 /* 卡片顶部彩色装饰条 */
@@ -299,23 +325,17 @@ nav ul li a.active {
     height: 4px;
 }
 
-.card:nth-child(1)::before {
+.card-wrapper:nth-child(1) .card::before {
     background: linear-gradient(90deg, #e8836d, #f0a58b);
 }
-.card:nth-child(2)::before {
+.card-wrapper:nth-child(2) .card::before {
     background: linear-gradient(90deg, #7c6ff7, #9b8ffc);
 }
-.card:nth-child(3)::before {
+.card-wrapper:nth-child(3) .card::before {
     background: linear-gradient(90deg, #4da8b8, #6cc4d4);
 }
-.card:nth-child(4)::before {
+.card-wrapper:nth-child(4) .card::before {
     background: linear-gradient(90deg, #3b5f8a, #5a80b4);
-}
-
-.card:hover {
-    box-shadow: var(--card-shadow-hover);
-    transform: translateY(-5px);
-    border-color: #eae8f4;
 }
 
 .card .card-icon {
@@ -336,88 +356,141 @@ nav ul li a.active {
     line-height: 1.7;
 }
 
+/* 卡片底部 "查看作品 →" 提示 */
+.card-link-hint {
+    position: absolute;
+    bottom: 16px;
+    right: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: var(--transition-smooth);
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+}
+
+.card-wrapper:hover .card-link-hint {
+    opacity: 1;
+    transform: translateX(0);
+}
+
 /* 卡片入场动画 */
-.card {
+.card-wrapper {
     opacity: 0;
     animation: fadeInUp 0.6s ease forwards;
 }
+.card-wrapper:nth-child(1) { animation-delay: 0.05s; }
+.card-wrapper:nth-child(2) { animation-delay: 0.15s; }
+.card-wrapper:nth-child(3) { animation-delay: 0.25s; }
+.card-wrapper:nth-child(4) { animation-delay: 0.35s; }
 
-.card:nth-child(1) { animation-delay: 0.05s; }
-.card:nth-child(2) { animation-delay: 0.15s; }
-.card:nth-child(3) { animation-delay: 0.25s; }
-.card:nth-child(4) { animation-delay: 0.35s; }
-
-/* ---------- 项目经历区域 ---------- */
-.projects-preview {
-    padding: 70px 30px 80px;
+/* ==========================
+   个人标签 & 自我总结
+   ========================== */
+.personal-tags {
+    width: 100%;
+    padding: 90px 30px;
     background: var(--bg);
     text-align: center;
 }
 
-.projects-preview .section-label {
+.personal-tags .section-label {
     display: block;
+    color: var(--accent);
     font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
-.projects-preview h2 {
+.personal-tags h2 {
+    text-align: center;
     font-size: clamp(1.8rem, 3.5vw, 2.3rem);
     font-weight: 700;
+    letter-spacing: -0.01em;
     color: var(--text-primary);
-    margin-bottom: 16px;
+    margin-bottom: 18px;
 }
 
-.projects-preview>p {
+.tags-desc {
+    text-align: center;
     color: var(--text-muted);
-    max-width: 500px;
-    margin: 0 auto 36px;
     font-size: 1rem;
+    max-width: 520px;
+    margin: 0 auto 45px;
 }
 
-.placeholder-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    max-width: 800px;
+.tags-container {
+    max-width: 1100px;
     margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
 }
 
-.placeholder-card {
-    background: var(--bg-soft);
-    border: 2px dashed var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 40px 20px;
+.tag-card {
+    background: var(--card-bg);
+    padding: 35px 25px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--card-shadow);
+    text-align: center;
     transition: var(--transition-smooth);
-    cursor: pointer;
-    text-decoration: none;
-    color: inherit;
-    display: block;
+    border: 1px solid transparent;
 }
 
-.placeholder-card:hover {
-    border-color: #cbc4e8;
-    background: #faf9fd;
+.tag-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow-hover);
+    border-color: #eae8f4;
 }
 
-.placeholder-card .ph-icon {
-    font-size: 2.4rem;
+.tag-icon {
+    font-size: 40px;
+    margin-bottom: 18px;
+}
+
+.tag-card h3 {
     margin-bottom: 12px;
-    opacity: 0.5;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
 }
 
-.placeholder-card p {
-    font-size: 0.9rem;
+.tag-card p {
     color: var(--text-muted);
-    font-weight: 500;
+    font-size: 0.92rem;
+    line-height: 1.8;
+}
+
+/* 自我评价 */
+.self-evaluation {
+    max-width: 850px;
+    margin: 50px auto 0;
+    padding: 35px 45px;
+    background: var(--bg-soft);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.self-evaluation h3 {
+    margin-bottom: 18px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.self-evaluation p {
+    color: var(--text-secondary);
+    line-height: 1.9;
+    font-size: 0.97rem;
 }
 
 /* ---------- 联系方式 ---------- */
 .contact-footer {
-    padding: 60px 30px 50px;
+    padding: 80px 30px 70px;
     background: var(--bg-soft);
     text-align: center;
     border-top: 1px solid var(--border-subtle);
@@ -457,6 +530,8 @@ nav ul li a.active {
 .contact-item {
     display: inline-flex;
     align-items: center;
+    min-width: 220px;
+    justify-content: center;
     gap: 8px;
     padding: 12px 22px;
     background: var(--card-bg);
@@ -483,6 +558,122 @@ nav ul li a.active {
     letter-spacing: 0.02em;
 }
 
+/* ---------- 图片灯箱（点击查看原图） ---------- */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(15, 15, 25, 0.92);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    cursor: zoom-out;
+    padding: 24px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 92vw;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    cursor: default;
+}
+
+.lightbox-caption {
+    color: #fff;
+    margin-top: 16px;
+    font-size: 0.9rem;
+    opacity: 0.85;
+    letter-spacing: 0.03em;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 22px;
+    right: 28px;
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    color: #fff;
+    font-size: 1.4rem;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox-prev {
+    left: 24px;
+}
+
+.lightbox-next {
+    right: 24px;
+}
+
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+/* ---------- 微信二维码弹窗 ---------- */
+.qr-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.qr-modal.active {
+    display: flex;
+}
+
+.modal-box {
+    background: #fff;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.modal-box img {
+    width: 220px;
+}
+
 /* ---------- 通用动画 ---------- */
 @keyframes fadeInUp {
     from {
@@ -495,13 +686,21 @@ nav ul li a.active {
     }
 }
 
-/* ---------- 响应式 ---------- */
+/* ==============================================
+   响应式设计
+   ============================================== */
+
+/* 平板 */
 @media (max-width: 960px) {
     .about-container {
         grid-template-columns: repeat(2, 1fr);
     }
+    .tags-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
+/* 小屏 / 手机横屏 */
 @media (max-width: 680px) {
     nav {
         flex-direction: column;
@@ -515,8 +714,8 @@ nav ul li a.active {
         gap: 4px;
     }
     nav ul li a {
-        padding: 8px 13px;
-        font-size: 0.88rem;
+        padding: 6px 10px;
+        font-size: 0.82rem;
     }
     nav .logo {
         font-size: 1.2rem;
@@ -525,11 +724,9 @@ nav ul li a.active {
         padding: 60px 20px 70px;
         min-height: auto;
     }
-    .placeholder-grid {
-        grid-template-columns: 1fr 1fr;
-    }
 }
 
+/* 手机竖屏 */
 @media (max-width: 560px) {
     .about {
         padding: 50px 18px 60px;
@@ -539,11 +736,17 @@ nav ul li a.active {
         max-width: 420px;
     }
     .card {
-        padding: 24px 20px 22px;
+        padding: 24px 20px 44px;
     }
-    .placeholder-grid {
+    .personal-tags {
+        padding: 50px 18px 60px;
+    }
+    .tags-container {
         grid-template-columns: 1fr;
-        max-width: 300px;
+        max-width: 420px;
+    }
+    .self-evaluation {
+        padding: 25px 20px;
     }
     .contact-info {
         flex-direction: column;
@@ -556,6 +759,7 @@ nav ul li a.active {
     }
 }
 
+/* 减少动画偏好 */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
